@@ -31,8 +31,8 @@ $CONFIGS = [
     ]
 ];
 
-$ENDPOINT_CONTAS_PAGAR = "https://app.omie.com.br/api/v1/financas/contapagar/";
-$ENDPOINT_CLIENTES = "https://app.omie.com.br/api/v1/geral/clientes/";
+$ENDPOINT_CONTAS_PAGAR = "x";
+$ENDPOINT_CLIENTES = "x";
 
 // Funções utilitárias
 function format_cpf_cnpj($cpf_cnpj) {
@@ -78,7 +78,7 @@ function prefixed_column_name($prefix) {
 $id_sp = [id];
 
 if (empty($id_sp)) {
-    echo "<div class='error'><h2>❌ Erro Crítico</h2><p>Não foi possível identificar o ID da solicitação. Tente novamente ou contate o suporte técnico.</p></div>";
+    echo "<div class='error'><h2> Erro Crítico</h2><p>Não foi possível identificar o ID da solicitação. Tente novamente ou contate o suporte técnico.</p></div>";
     exit;
 }
 
@@ -118,7 +118,7 @@ $sql_sp = "SELECT
 sc_lookup(ds_sp, $sql_sp);
 
 if (empty({ds_sp})) {
-    echo "<p class='error'>❌ Solicitação não encontrada no banco de dados.</p></div></body></html>";
+    echo "<p class='error'> Solicitação não encontrada no banco de dados.</p></div></body></html>";
     exit;
 }
 
@@ -149,12 +149,12 @@ $sql_for = "SELECT $fornecedor_col, cpf_cnpj FROM sp_fornecedor WHERE id = $id_f
 sc_lookup(ds_for, $sql_for);
 
 if ({ds_for} === false) {
-    echo "<p class='error'>❌ Erro ao consultar fornecedor (SQL).</p></div></body></html>";
+    echo "<p class='error'> Erro ao consultar fornecedor (SQL).</p></div></body></html>";
     exit;
 }
 
 if (empty({ds_for})) {
-    echo "<p class='error'>❌ Não foi possível localizar os dados do fornecedor vinculado a esta solicitação.</p></div></body></html>";
+    echo "<p class='error'> Não foi possível localizar os dados do fornecedor vinculado a esta solicitação.</p></div></body></html>";
     exit;
 }
 
@@ -166,7 +166,7 @@ $cpf_cnpj_fornecedor = format_cpf_cnpj(trim($fornecedor_row[1]));
 
 // se o campo prefixado não estiver preenchido, interrompe com erro (conforme solicitado)
 if ($id_omie_fornecedor_prefix === "" || is_null($id_omie_fornecedor_prefix)) {
-    echo "<p class='error'>❌ Fornecedor sem código Omie para o prefixo <b>{$prefixo}</b>. Verifique cadastro em <b>sp_fornecedor</b> (campo: {$fornecedor_col}).</p></div></body></html>";
+    echo "<p class='error'> Fornecedor sem código Omie para o prefixo <b>{$prefixo}</b>. Verifique cadastro em <b>sp_fornecedor</b> (campo: {$fornecedor_col}).</p></div></body></html>";
     exit;
 }
 
@@ -180,7 +180,7 @@ $sql_plano = "SELECT $plano_col FROM sp_plano_contas WHERE id = $id_plano_contas
 sc_lookup(ds_plano, $sql_plano);
 
 if ({ds_plano} === false) {
-    echo "<p class='error'>❌ Erro ao consultar plano de contas (SQL).</p></div></body></html>";
+    echo "<p class='error'> Erro ao consultar plano de contas (SQL).</p></div></body></html>";
     exit;
 }
 
@@ -188,8 +188,8 @@ $codigo_categoria = '';
 if (!empty({ds_plano}) && isset({ds_plano}[0][0]) && trim({ds_plano}[0][0]) !== '') {
     $codigo_categoria = trim({ds_plano}[0][0]);
 } else {
-    // campo vazio ou não encontrado -> erro (conforme solicitado)
-    echo "<p class='error'>❌ Plano de contas não possui código Omie para o prefixo <b>{$prefixo}</b>. Verifique cadastro em <b>sp_plano_contas</b> (campo: {$plano_col}).</p></div></body></html>";
+    // campo vazio ou não encontrado 
+    echo "<p class='error'> Plano de contas não possui código Omie para o prefixo <b>{$prefixo}</b>. Verifique cadastro em <b>sp_plano_contas</b> (campo: {$plano_col}).</p></div></body></html>";
     exit;
 }
 
@@ -279,7 +279,7 @@ $res_incluir = curl_request($ENDPOINT_CONTAS_PAGAR, $payload_incluir);
 
 if ($res_incluir['error']) {
     $erro = htmlspecialchars($res_incluir['message']);
-    echo "<p class='error'>❌ Erro ao conectar com Omie: {$erro}</p></div></body></html>";
+    echo "<p class='error'> Erro ao conectar com Omie: {$erro}</p></div></body></html>";
     exit;
 }
 
@@ -297,7 +297,7 @@ if (empty($codigo_lanc_omie)) {
     if(isset($ret_incluir['faultcode']))
         $erro_detalhe .= "<b>Código do erro:</b> " . htmlspecialchars($ret_incluir['faultcode']) . "<br>";
 
-    echo "<p class='error'>❌ Não foi possível registrar o lançamento no Omie.</p>";
+    echo "<p class='error'> Não foi possível registrar o lançamento no Omie.</p>";
     echo $erro_detalhe ?
         "<div class='details'>{$erro_detalhe}</div>" :
         "<div class='details'>Nenhuma mensagem detalhada foi retornada pela API.</div>";
@@ -331,7 +331,7 @@ $res_atualizar = curl_request($ENDPOINT_CONTAS_PAGAR, $payload_atualizar);
 
 if ($res_atualizar['error']) {
     $erro = htmlspecialchars($res_atualizar['message']);
-    echo "<p class='error'>❌ Erro ao atualizar no Omie: {$erro}</p></div></body></html>";
+    echo "<p class='error'> Erro ao atualizar no Omie: {$erro}</p></div></body></html>";
     exit;
 }
 
@@ -343,7 +343,7 @@ if (isset($ret_atualizar['faultstring'])) {
     $codigo = isset($ret_atualizar['faultcode']) ? htmlspecialchars($ret_atualizar['faultcode']) : '---';
 
     echo "<div class='error'>
-        <h2>❌ Envio para o OMIE não realizado!</h2>
+        <h2> Envio para o OMIE não realizado!</h2>
         <p><b>Motivo técnico:</b> {$motivo}</p>
         <p><b>Código do erro:</b> {$codigo}</p>
         <div class='details'><b>Recomendações:</b><br>
@@ -377,7 +377,7 @@ $nome_fornecedor = !empty($nome_fornecedor_local)
 $msg_categoria = "";
 if (empty($codigo_categoria) || $codigo_categoria == "2.40.99") {
     $msg_categoria =
-        "<div class='observacao'><b>⚠️ Observação:</b> Plano de contas não vinculado no Omie. Enviando como categoria padrão <b>2.40.99 - Outros</b>.</div>";
+        "<div class='observacao'><b> Observação:</b> Plano de contas não vinculado no Omie. Enviando como categoria padrão <b>2.40.99 - Outros</b>.</div>";
 }
 
 $cpf_formatado = $cpf_cnpj_fornecedor;
@@ -394,7 +394,7 @@ $codigo_integracao_exib = htmlspecialchars($codigo_integracao);
 
 // Exibir sucesso
 echo "<div class='success'>
-        <h2>✅ Solicitação enviada com sucesso!</h2>
+        <h2> Solicitação enviada com sucesso!</h2>
         <p>O registro foi processado e sincronizado com o Omie.</p>
         <p><b>Código de integração:</b> {$codigo_integracao_exib}</p>
 
