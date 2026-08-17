@@ -1,9 +1,8 @@
-# Integração Financeira: Contas a Pagar (Scriptcase x Omie)
+# Integração Financeira: Contas a Pagar (Scriptcase x API interna x Omie)
 
 Este repositório documenta a lógica de integração backend desenvolvida em **PHP puro** (dentro do ambiente Scriptcase) para automatizar o fluxo de Contas a Pagar no ERP Omie.
 
-Diferente de outras integrações que utilizam Python para tratamento de dados, este projeto realiza todo o ciclo (Leitura, Validação, Tratamento e Envio) utilizando apenas PHP, garantindo velocidade e feedback instantâneo para o usuário final.
-
+Esse programa envia para um API interna desenvolvido por mim em python que termina que envia para api do omie a api pega o retorno e manda para o php.
 ## 🏢 Funcionalidades Principais
 
 O script é capaz de gerenciar uma estrutura complexa de negócios:
